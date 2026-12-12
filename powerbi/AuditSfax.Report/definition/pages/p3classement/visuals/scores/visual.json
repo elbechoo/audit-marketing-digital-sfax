@@ -117,14 +117,14 @@
             "preferredCategoryWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "10D"
                 }
               }
             },
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "25L"
+                  "Value": "20L"
                 }
               }
             }
@@ -329,7 +329,7 @@
             "dataLabelVerticalPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "'under'"
+                  "Value": "'above'"
                 }
               }
             }
@@ -421,7 +421,7 @@
             "dataLabelVerticalPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "'under'"
+                  "Value": "'above'"
                 }
               }
             }
