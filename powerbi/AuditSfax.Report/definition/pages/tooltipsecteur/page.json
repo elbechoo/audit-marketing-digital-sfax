@@ -65,9 +65,10 @@
     ]
   },
   "pageBinding": {
-    "name": "ca2a87ff63424d45aa1e",
+    "name": "de4088f1a4dc4dc0bca1",
     "type": "Tooltip",
     "parameters": []
   },
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
 }
