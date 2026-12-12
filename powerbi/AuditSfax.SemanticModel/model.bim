@@ -12,13 +12,13 @@
     "tables": [
       {
         "name": "Commerces",
-        "lineageTag": "e7638791-f779-4290-91a1-86bd6f27edf4",
+        "lineageTag": "eafb7d82-e50b-48ad-badc-8de2874b8530",
         "columns": [
           {
             "name": "Référence",
             "dataType": "string",
             "sourceColumn": "Référence",
-            "lineageTag": "1ff8cd6a-8883-4fc0-9515-4618dfb35bca",
+            "lineageTag": "d8ebbf77-223d-4e35-a5c2-0ea8d57d7481",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -31,7 +31,7 @@
             "name": "Score",
             "dataType": "int64",
             "sourceColumn": "Score",
-            "lineageTag": "16f128be-ef01-4cf7-b92c-3b93a6f2e85e",
+            "lineageTag": "40dad418-f1e9-4dc6-8c5f-5e18efa66baa",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -45,7 +45,7 @@
             "name": "Niveau",
             "dataType": "string",
             "sourceColumn": "Niveau",
-            "lineageTag": "a2f218a5-ad08-4a26-a5ac-b169ef9082e4",
+            "lineageTag": "e299d9bb-a5ab-46fc-809a-642f38c703cc",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -59,7 +59,7 @@
             "name": "Secteur",
             "dataType": "string",
             "sourceColumn": "Secteur",
-            "lineageTag": "fa91d116-874f-4cf3-973d-61840e60adfe",
+            "lineageTag": "ce0b44eb-2df4-4e97-bd19-f34cb221070f",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -72,7 +72,7 @@
             "name": "Ordre niveau",
             "dataType": "int64",
             "sourceColumn": "Ordre niveau",
-            "lineageTag": "cc8fb676-65a8-4b18-987c-876bec3a0d4f",
+            "lineageTag": "c39700b0-ec65-453b-8c8b-dc5db09c51c5",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -89,25 +89,25 @@
             "name": "Commerces audités",
             "expression": "COUNTROWS(Commerces)",
             "formatString": "0",
-            "lineageTag": "2a007854-4325-48db-a76d-66cf54e83b60"
+            "lineageTag": "0966e7cb-3583-41e6-9b40-5a0a4dadc3ed"
           },
           {
             "name": "Score moyen",
             "expression": "AVERAGE(Commerces[Score])",
             "formatString": "0.0",
-            "lineageTag": "49b49f3c-e537-4624-b5dc-76bfc2abf194"
+            "lineageTag": "6679a66e-9086-4ba4-85bd-3911c0f1a7ed"
           },
           {
             "name": "Meilleur score",
             "expression": "MAX(Commerces[Score])",
             "formatString": "0",
-            "lineageTag": "80b00eae-1730-410a-bf5f-f45bf4a95f35"
+            "lineageTag": "51a34d2e-553b-4dbe-aa78-0a7eed74f646"
           },
           {
             "name": "Part niveau fort",
             "expression": "DIVIDE(CALCULATE(COUNTROWS(Commerces), Commerces[Niveau] = \"Fort\"), [Commerces audités])",
             "formatString": "0%",
-            "lineageTag": "8fa7fdf0-c083-4eea-96c5-28826da7a53d"
+            "lineageTag": "48054acb-1dff-419d-adf7-2bd35815353f"
           }
         ],
         "partitions": [
@@ -142,13 +142,13 @@
       },
       {
         "name": "Critères",
-        "lineageTag": "59be2682-6981-4863-9772-82ed7714c546",
+        "lineageTag": "beb8e2f4-5e1e-47d6-a863-f784a12e81c6",
         "columns": [
           {
             "name": "Référence",
             "dataType": "string",
             "sourceColumn": "Référence",
-            "lineageTag": "a18cc80c-1918-46ea-87a1-3153c5920f0e",
+            "lineageTag": "2e938963-e065-4126-81ee-e858b6cc66f1",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -162,7 +162,7 @@
             "name": "Canal",
             "dataType": "string",
             "sourceColumn": "Canal",
-            "lineageTag": "dbf5d4e8-a83d-4bef-95eb-8268b8551d5e",
+            "lineageTag": "e62056ce-b5a7-4b60-8cfb-862c31d61e5f",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -176,7 +176,7 @@
             "name": "Ordre canal",
             "dataType": "int64",
             "sourceColumn": "Ordre canal",
-            "lineageTag": "ccad4c87-dcff-4ef7-895c-d8e02b33193b",
+            "lineageTag": "3430d7db-ae0e-408d-9d67-734a02d7102e",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -191,7 +191,7 @@
             "name": "Critère",
             "dataType": "string",
             "sourceColumn": "Critère",
-            "lineageTag": "8bb8f19c-7e6e-4c80-95dc-392325977f1d",
+            "lineageTag": "988cacdf-ba33-4b1c-b881-10745ffe7a27",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -205,7 +205,7 @@
             "name": "Ordre critère",
             "dataType": "int64",
             "sourceColumn": "Ordre critère",
-            "lineageTag": "773ad2f8-5309-4195-b77d-8ed64829b137",
+            "lineageTag": "52c3854d-7d43-40a8-91b6-b960ac9240c3",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -220,7 +220,7 @@
             "name": "Rempli",
             "dataType": "int64",
             "sourceColumn": "Rempli",
-            "lineageTag": "c8f7b5ec-57b5-4c70-8ae1-e96630ea43a2",
+            "lineageTag": "36b25c3a-558a-4f29-83b1-8a8c7375118f",
             "summarizeBy": "sum",
             "annotations": [
               {
@@ -236,31 +236,31 @@
             "name": "Taux de remplissage",
             "expression": "AVERAGE('Critères'[Rempli])",
             "formatString": "0%",
-            "lineageTag": "f48db9cf-42bc-4462-ab19-88d07eb75507"
+            "lineageTag": "08fc1df9-a82e-45c4-a8b1-5acf5f9d5962"
           },
           {
             "name": "Part avec site web",
             "expression": "CALCULATE([Taux de remplissage], 'Critères'[Critère] = \"Site web\")",
             "formatString": "0%",
-            "lineageTag": "910e128d-8df3-4178-9a1a-7b2fecb48c84"
+            "lineageTag": "69af13e6-89ce-4977-9cdc-f6b306d7a0c4"
           },
           {
             "name": "Part qui répond aux avis",
             "expression": "CALCULATE([Taux de remplissage], 'Critères'[Critère] = \"Répond aux avis\")",
             "formatString": "0%",
-            "lineageTag": "a2a1a783-aaa3-4e51-a384-875e8f6cd526"
+            "lineageTag": "e0fa7449-941b-4d80-be04-13e5b0c530aa"
           },
           {
             "name": "Part sans offre claire",
             "expression": "1 - CALCULATE([Taux de remplissage], 'Critères'[Critère] = \"Offre claire\")",
             "formatString": "0%",
-            "lineageTag": "1b6f96e3-1be6-4359-a63b-d7f647c6c133"
+            "lineageTag": "22b94e10-194b-4d8a-9e7a-c136e1c74357"
           },
           {
             "name": "Commerces sans le critère",
             "expression": "CALCULATE(COUNTROWS('Critères'), 'Critères'[Rempli] = 0)",
             "formatString": "0",
-            "lineageTag": "f52bdf0b-f84e-40fd-a093-4c166185bcc5"
+            "lineageTag": "91011b8c-57cd-49ac-90bd-bf377b082c81"
           }
         ],
         "partitions": [
@@ -300,7 +300,7 @@
     ],
     "relationships": [
       {
-        "name": "eb58f548-5633-4297-b9ce-11a8ed63450e",
+        "name": "bb9649f0-73d4-4b9a-a16f-def0c9597185",
         "fromTable": "Critères",
         "fromColumn": "Référence",
         "toTable": "Commerces",
