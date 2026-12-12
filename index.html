@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit marketing digital : 50 commerces de Sfax</title>
+<meta name="description" content="Tableau de bord interactif de l'audit de 50 commerces de Sfax sur 20 critères publics : fiche Google, Instagram, Facebook, site web et publicité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1E40C8;--ochre:#F2A43A;--ink:#1A1714;--chaux:#F6F3EC;--sand:#EDE8DC;--grey:#6F695E;--line:#D9D2C3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chaux);color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 64px}
+h1,h2,.big{font-family:"Sofia Sans Extra Condensed","Sofia Sans",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:.95;margin:0}
+h1{font-size:clamp(40px,6vw,76px)}
+h2{font-size:30px;margin-bottom:4px}
+.lead{max-width:62ch;color:var(--grey);margin:14px 0 0}
+.sub{color:var(--grey);font-size:14px;margin:0 0 18px}
+header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.filters button{font:600 14px "Sofia Sans",sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--chaux)}
+.filters button:focus-visible,.tbl button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:24px 0 8px;border-top:1px solid var(--line)}
+.kpi{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+.kpi+.kpi{padding-left:20px;border-left:1px solid var(--line)}
+.kpi .big{font-size:64px;color:var(--blue)}
+.kpi .big small{font-size:26px;color:var(--ink)}
+.kpi p{margin:6px 0 0;font-size:14px;color:var(--grey)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:150px 1fr 52px;align-items:center;gap:12px;font-size:15px}
+.track{height:22px;background:var(--sand);position:relative}
+.fill{height:100%;background:var(--blue);transition:width .4s}
+.fill.low{background:var(--ochre)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.levels{display:flex;height:40px;margin-top:6px}
+.levels div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;min-width:0;overflow:hidden;white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--grey);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.full{grid-column:1/-1}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;color:var(--grey);border-bottom:2px solid var(--ink);padding:8px 6px;white-space:nowrap}
+.tbl td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:middle}
+.tbl th.c{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;font-size:12px;padding:6px 2px;text-align:left}
+.tbl td.c{text-align:center;padding:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.dot.no{background:transparent;border:1.5px solid var(--line)}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
+.Fort{background:var(--ink)}.Moyen{background:var(--blue)}.Faible{background:var(--ochre);color:var(--ink)}
+.scroll{overflow-x:auto}
+.grp th{border-bottom:none;font-size:12px;text-align:center;color:var(--ink);padding-bottom:0}
+footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-size:14px;color:var(--grey);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--blue)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-left:none;padding-left:0}header{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 46px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Marketing digital à Sfax : 50 commerces audités</h1>
+    <p class="lead">Chaque commerce est noté sur 20 critères publics, à 5 points chacun : fiche Google, Instagram, Facebook, site web, publicité et offre. Données relevées les 11 et 12 décembre 2026, commerces anonymisés.</p>
+  </div>
+</header>
+
+<div class="filters" role="group" aria-label="Filtrer par secteur" id="filters"></div>
+
+<section class="kpis" aria-live="polite">
+  <div class="kpi"><div class="big" id="k-n">50</div><p>commerces dans la sélection</p></div>
+  <div class="kpi"><div class="big"><span id="k-avg">48</span><small>/100</small></div><p>score moyen</p></div>
+  <div class="kpi"><div class="big" id="k-web">12 %</div><p>ont un site web</p></div>
+  <div class="kpi"><div class="big" id="k-rev">20 %</div><p>répondent à leurs avis Google</p></div>
+</section>
+
+<div class="grid">
+  <section>
+    <h2>Par canal</h2>
+    <p class="sub">Part des critères remplis. En ocre, les canaux sous 30 %.</p>
+    <div class="bars" id="canaux"></div>
+  </section>
+  <section>
+    <h2>Par secteur</h2>
+    <p class="sub">Score moyen sur 100, toujours sur les 50 commerces.</p>
+    <div class="bars" id="secteurs"></div>
+    <h2 style="margin-top:36px">Niveaux</h2>
+    <div class="levels" id="levels"></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>Fort, 70 et plus</span><span><i style="background:var(--blue)"></i>Moyen, 40 à 65</span><span><i style="background:var(--ochre)"></i>Faible, moins de 40</span></div>
+  </section>
+  <section class="full">
+    <h2>Détail par commerce</h2>
+    <p class="sub">Un point plein par critère rempli. Triez en cliquant sur « Score ».</p>
+    <div class="scroll"><table class="tbl" id="tbl"></table></div>
+  </section>
+</div>
+
+<footer>
+  <span>Audit et tableau de bord : Hachem Zenati, marketing digital et data, Sfax.</span>
+  <span><a href="https://github.com/elbechoo/audit-marketing-digital-sfax">Code et données sur GitHub</a></span>
+</footer>
+</div>
+<script>
+const DATA = {"crit":["GBP existe","GBP complet","10+ photos","Note ≥ 4,2","50+ avis","Répond aux avis","Instagram existe","Bio + CTA","Post < 14 j","4+ posts / 30 j","Reels","Commentaires","Page FB active","Bouton WhatsApp / Msg","Site web","Site mobile OK","PageSpeed ≥ 50","CTA visible","Pubs actives","Offre claire"],"rows":[["CAF-01","Café / Restaurant",50,"01101011100111000001"],["CAF-02","Café / Restaurant",30,"11101011000000000000"],["CAF-03","Café / Restaurant",60,"11101011101111000010"],["CAF-04","Café / Restaurant",30,"01101011000001000000"],["CAF-05","Café / Restaurant",40,"01101010111100000000"],["CAF-06","Café / Restaurant",65,"11111011111111000000"],["CAF-07","Café / Restaurant",40,"11111011000001000000"],["CAF-08","Café / Restaurant",75,"11111011101011111010"],["CAF-09","Café / Restaurant",55,"11111011001111000000"],["CAF-10","Café / Restaurant",65,"11111011111111000000"],["BEA-01","Beauté / Coiffure",10,"01010000000000000000"],["BEA-02","Beauté / Coiffure",65,"11111011101111000001"],["BEA-03","Beauté / Coiffure",50,"01111011001111000000"],["BEA-04","Beauté / Coiffure",45,"11110011001101000000"],["BEA-05","Beauté / Coiffure",30,"11100011000100000000"],["BEA-06","Beauté / Coiffure",70,"11111111111111000000"],["BEA-07","Beauté / Coiffure",45,"11111011000101000000"],["BEA-08","Beauté / Coiffure",60,"11110111001111000001"],["BEA-09","Beauté / Coiffure",75,"11101011111111111000"],["BEA-10","Beauté / Coiffure",90,"11111111111111111100"],["SPO-01","Salle de sport",75,"11111011111111110000"],["SPO-02","Salle de sport",60,"11110111011111000000"],["SPO-03","Salle de sport",35,"01010010101110000000"],["SPO-04","Salle de sport",45,"01000011111011000010"],["SPO-05","Salle de sport",60,"11010110111111000010"],["SPO-06","Salle de sport",45,"11101011000111000000"],["SPO-07","Salle de sport",55,"01110011111111000000"],["SPO-08","Salle de sport",60,"11110011111111000000"],["SPO-09","Salle de sport",30,"11110000000011000000"],["SPO-10","Salle de sport",45,"11110011001101000000"],["DEN-01","Clinique / Dentiste",40,"11111011000100000000"],["DEN-02","Clinique / Dentiste",40,"11111010000011000000"],["DEN-03","Clinique / Dentiste",55,"11111011001111000000"],["DEN-04","Clinique / Dentiste",60,"11111011111101000000"],["DEN-05","Clinique / Dentiste",70,"11111110100011111100"],["DEN-06","Clinique / Dentiste",25,"11110100000000000000"],["DEN-07","Clinique / Dentiste",35,"11110010001100000000"],["DEN-08","Clinique / Dentiste",30,"11111100000000000000"],["DEN-09","Clinique / Dentiste",35,"11111100000001000000"],["DEN-10","Clinique / Dentiste",65,"11110111000011111100"],["VET-01","Boutique de vêtements",60,"11110011111111000000"],["VET-02","Boutique de vêtements",20,"01010000000011000000"],["VET-03","Boutique de vêtements",5,"00100000000000000000"],["VET-04","Boutique de vêtements",60,"11110011111111000000"],["VET-05","Boutique de vêtements",60,"11110011111111000000"],["VET-06","Boutique de vêtements",20,"11110000000000000000"],["VET-07","Boutique de vêtements",35,"11000010000111000001"],["VET-08","Boutique de vêtements",65,"11110011111111000010"],["VET-09","Boutique de vêtements",30,"01100011001100000000"],["VET-10","Boutique de vêtements",35,"01000011101011000000"]]};
+const CANAUX = [["Fiche Google",0,6],["Instagram",6,12],["Facebook",12,14],["Site web",14,18],["Publicité et offre",18,20]];
+const SECT = {"Café / Restaurant":"Cafés et restaurants","Beauté / Coiffure":"Beauté et coiffure","Salle de sport":"Salles de sport","Clinique / Dentiste":"Dentistes","Boutique de vêtements":"Boutiques de vêtements"};
+const LBL = {"GBP existe":"Fiche revendiquée","GBP complet":"Fiche complète","10+ photos":"10 photos ou plus","Note ≥ 4,2":"Note 4,2 ou plus","50+ avis":"50 avis ou plus","Répond aux avis":"Répond aux avis","Instagram existe":"Compte Instagram","Bio + CTA":"Bio avec contact","Post < 14 j":"Post de moins de 14 j","4+ posts / 30 j":"4 posts ou plus / mois","Reels":"Reels","Commentaires":"Posts commentés","Page FB active":"Page Facebook active","Bouton WhatsApp / Msg":"Bouton WhatsApp","Site web":"Site web","Site mobile OK":"Site adapté au mobile","PageSpeed ≥ 50":"PageSpeed mobile 50+","CTA visible":"Bouton d'action","Pubs actives":"Publicité active","Offre claire":"Offre claire"};
+const rows = DATA.rows.map(([ref,sect,score,bits])=>({ref,sect,score,bits:[...bits].map(Number),niveau:score<40?"Faible":score<70?"Moyen":"Fort"}));
+let filtre = "Tous", tri = -1;
+const fr = n => (Math.round(n*10)/10).toString().replace(".",",");
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+el("filters").innerHTML = ["Tous",...Object.keys(SECT)].map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===filtre}">${esc(s==="Tous"?"Tous les secteurs":SECT[s])}</button>`).join("");
+el("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filtre=b.dataset.s;render()});
+
+function bars(target, items, max){
+  el(target).innerHTML = items.map(([lab,v,suffix])=>`<div class="bar"><span>${esc(lab)}</span><div class="track"><div class="fill${v/max<.3?" low":""}" style="width:${v/max*100}%"></div></div><b>${fr(v)}${suffix||""}</b></div>`).join("");
+}
+function render(){
+  document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===filtre));
+  const sel = filtre==="Tous"?rows:rows.filter(r=>r.sect===filtre);
+  const avg = sel.reduce((a,r)=>a+r.score,0)/sel.length;
+  el("k-n").textContent = sel.length;
+  el("k-avg").textContent = fr(avg);
+  el("k-web").textContent = Math.round(sel.filter(r=>r.bits[14]).length/sel.length*100)+" %";
+  el("k-rev").textContent = Math.round(sel.filter(r=>r.bits[5]).length/sel.length*100)+" %";
+  bars("canaux", CANAUX.map(([n,a,b])=>{let t=0,c=0;sel.forEach(r=>{for(let i=a;i<b;i++){t++;c+=r.bits[i]}});return [n,Math.round(c/t*100)," %"]}), 100);
+  const secs = Object.keys(SECT).map(s=>{const g=rows.filter(r=>r.sect===s);return [SECT[s],g.reduce((a,r)=>a+r.score,0)/g.length]}).sort((a,b)=>b[1]-a[1]);
+  bars("secteurs", secs, 100);
+  const lv = ["Fort","Moyen","Faible"].map(l=>[l,sel.filter(r=>r.niveau===l).length]);
+  const col = {Fort:"var(--ink)",Moyen:"var(--blue)",Faible:"var(--ochre)"};
+  el("levels").innerHTML = lv.filter(([,n])=>n).map(([l,n])=>`<div style="flex:${n};background:${col[l]};${l==="Faible"?"color:var(--ink)":""}" title="${l} : ${n}">${n}</div>`).join("");
+  const sorted = [...sel].sort((a,b)=>tri*(a.score-b.score)||a.ref.localeCompare(b.ref));
+  const groups = CANAUX.map(([n,a,b])=>`<th colspan="${b-a}" style="border-left:1px solid var(--line)">${esc(n)}</th>`).join("");
+  el("tbl").innerHTML = `<thead><tr class="grp"><th colspan="4"></th>${groups}</tr><tr><th>Réf.</th><th>Secteur</th><th><button type="button" id="sort" style="font:inherit;font-weight:600;background:none;border:none;cursor:pointer;color:var(--ink);padding:0">Score ${tri<0?"↓":"↑"}</button></th><th>Niveau</th>${DATA.crit.map(c=>`<th class="c">${esc(LBL[c]||c)}</th>`).join("")}</tr></thead><tbody>${sorted.map(r=>`<tr><td><b>${esc(r.ref)}</b></td><td>${esc(SECT[r.sect])}</td><td class="score">${r.score}</td><td><span class="pill ${r.niveau}">${r.niveau}</span></td>${r.bits.map((b,i)=>`<td class="c" title="${esc(LBL[DATA.crit[i]])} : ${b?"oui":"non"}"><span class="dot${b?"":" no"}"></span></td>`).join("")}</tr>`).join("")}</tbody>`;
+  el("sort").onclick = ()=>{tri=-tri;render()};
+}
+render();
+</script>
+</body>
+</html>

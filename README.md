@@ -1,0 +1,75 @@
+# Audit marketing digital : 50 commerces de Sfax
+
+**[Tableau de bord interactif](https://elbechoo.github.io/audit-marketing-digital-sfax/)** · [Rapport complet](rapport/RAPPORT.md) · [English below](#english)
+
+![Tableau de bord](docs/tableau-de-bord.png)
+
+## Le projet
+
+Les commerces de Sfax sont-ils visibles en ligne, et cette visibilité leur rapporte-t-elle des clients ? Pour répondre, j'ai audité 50 commerces (10 cafés et restaurants, 10 salons de beauté, 10 salles de sport, 10 cabinets dentaires, 10 boutiques de vêtements) sur 20 critères publics, les 11 et 12 décembre 2026.
+
+**Résultat : 48,1/100 en moyenne.** Les commerces sont présents sur Google, Instagram et Facebook, mais 88 % n'ont pas de site, 80 % ne répondent pas à leurs avis et 92 % n'affichent aucune offre claire.
+
+## Ce que contient le dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `data/` | Les 50 commerces anonymisés (référence, secteur, score, niveau, 20 critères en 0/1) et le dictionnaire des critères |
+| `analyse/` | Script Python (pandas, matplotlib) qui recalcule les indicateurs et produit les graphiques |
+| `figures/` | Les 5 graphiques de l'analyse |
+| `index.html` | Le tableau de bord interactif, sans dépendance (filtres par secteur, tri, détail des 20 critères) |
+| `rapport/` | Le rapport : méthode, résultats, lacunes, plan d'action en 30 jours |
+| `carrousel/` | Le carrousel Instagram de 10 visuels qui diffuse les résultats |
+
+## Méthode
+
+- **Échantillon** : les commerces les plus visibles de chaque secteur sur Google Maps à Sfax.
+- **Grille** : 20 critères oui/non à 5 points, répartis en 5 canaux (fiche Google 30, Instagram 30, Facebook 10, site web 20, publicité et offre 10). Voir [data/dictionnaire.md](data/dictionnaire.md).
+- **Sources** : uniquement des données publiques (Google Maps, Instagram, Facebook, PageSpeed Insights mobile, Bibliothèque publicitaire Meta).
+- **Contrôle** : le script vérifie que chaque score est bien la somme des critères × 5.
+- **Confidentialité** : les noms des commerces ne sont pas publiés ; chaque commerce audité peut recevoir son diagnostic personnel sur demande.
+
+## Résultats clés
+
+![Remplissage par canal](figures/01_canaux.png)
+
+| Indicateur | Valeur |
+|---|---|
+| Score moyen | 48,1/100 |
+| Niveau fort / moyen / faible | 6 / 28 / 16 |
+| Meilleur secteur | Beauté et coiffure, 54/100 |
+| Secteur le plus en retard | Boutiques de vêtements, 39/100 |
+| Sans site web | 88 % |
+| Sans réponse aux avis Google | 80 % |
+| Sans offre claire | 92 % |
+
+## Reproduire l'analyse
+
+```bash
+pip install pandas matplotlib
+python analyse/analyse.py
+```
+
+Le script régénère `figures/` et `analyse/indicateurs.md`.
+
+## Compétences mobilisées
+
+Collecte et structuration de données, définition d'une grille de notation, analyse exploratoire (Python, pandas), visualisation de données, tableau de bord interactif (HTML, JavaScript), rédaction d'un rapport de recommandations, contenu social media.
+
+---
+
+<a id="english"></a>
+## English
+
+**Digital marketing audit of 50 local businesses in Sfax, Tunisia.** Each business was scored on 20 public criteria (Google Business Profile, Instagram, Facebook, website, ads and offer), 5 points each, in December 2026.
+
+- **Average score: 48.1/100.** Only 6 businesses reach the "strong" level.
+- 88 % have no website, 80 % do not reply to Google reviews, 92 % show no clear offer or price.
+- Beauty salons lead (54/100); clothing stores lag (39/100).
+
+The repository contains the anonymised dataset, a Python analysis script (pandas, matplotlib) that recomputes every figure, five charts, a dependency-free interactive dashboard ([live](https://elbechoo.github.io/audit-marketing-digital-sfax/)), the full report (in French) with a 30-day action plan, and the 10-slide Instagram carousel used to share the results.
+
+## Auteur
+
+**Hachem Zenati**, licence en informatique de gestion (business intelligence), master de marketing digital, Sfax.
+hechem.znetti2004@gmail.com · WhatsApp +216 92 607 261
