@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AuditSfax"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "829ff8d8-358d-4a1b-a7e4-40e7045ea4a0"
+  }
+}

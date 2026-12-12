@@ -1,0 +1,326 @@
+{
+  "name": "AuditSfax",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "fr-FR",
+    "tables": [
+      {
+        "name": "Commerces",
+        "lineageTag": "e7638791-f779-4290-91a1-86bd6f27edf4",
+        "columns": [
+          {
+            "name": "Référence",
+            "dataType": "string",
+            "sourceColumn": "Référence",
+            "lineageTag": "1ff8cd6a-8883-4fc0-9515-4618dfb35bca",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Score",
+            "dataType": "int64",
+            "sourceColumn": "Score",
+            "lineageTag": "16f128be-ef01-4cf7-b92c-3b93a6f2e85e",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Niveau",
+            "dataType": "string",
+            "sourceColumn": "Niveau",
+            "lineageTag": "a2f218a5-ad08-4a26-a5ac-b169ef9082e4",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "Ordre niveau"
+          },
+          {
+            "name": "Secteur",
+            "dataType": "string",
+            "sourceColumn": "Secteur",
+            "lineageTag": "fa91d116-874f-4cf3-973d-61840e60adfe",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Ordre niveau",
+            "dataType": "int64",
+            "sourceColumn": "Ordre niveau",
+            "lineageTag": "cc8fb676-65a8-4b18-987c-876bec3a0d4f",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Commerces audités",
+            "expression": "COUNTROWS(Commerces)",
+            "formatString": "0",
+            "lineageTag": "2a007854-4325-48db-a76d-66cf54e83b60"
+          },
+          {
+            "name": "Score moyen",
+            "expression": "AVERAGE(Commerces[Score])",
+            "formatString": "0.0",
+            "lineageTag": "49b49f3c-e537-4624-b5dc-76bfc2abf194"
+          },
+          {
+            "name": "Meilleur score",
+            "expression": "MAX(Commerces[Score])",
+            "formatString": "0",
+            "lineageTag": "80b00eae-1730-410a-bf5f-f45bf4a95f35"
+          },
+          {
+            "name": "Part niveau fort",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(Commerces), Commerces[Niveau] = \"Fort\"), [Commerces audités])",
+            "formatString": "0%",
+            "lineageTag": "8fa7fdf0-c083-4eea-96c5-28826da7a53d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Commerces",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/elbechoo/audit-marketing-digital-sfax/main/data/audit_sfax_anonymise.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Colonnes = Table.SelectColumns(Entetes, {\"ref\", \"secteur\", \"score\", \"niveau\"}),",
+                "    Renommees = Table.RenameColumns(Colonnes, {{\"ref\", \"Référence\"}, {\"secteur\", \"Secteur source\"}, {\"score\", \"Score\"}, {\"niveau\", \"Niveau\"}}),",
+                "    Types = Table.TransformColumnTypes(Renommees, {{\"Référence\", type text}, {\"Secteur source\", type text}, {\"Score\", Int64.Type}, {\"Niveau\", type text}}),",
+                "    Secteurs = [#\"Café / Restaurant\" = \"Cafés et restaurants\", #\"Beauté / Coiffure\" = \"Beauté et coiffure\", #\"Salle de sport\" = \"Salles de sport\", #\"Clinique / Dentiste\" = \"Dentistes\", #\"Boutique de vêtements\" = \"Boutiques de vêtements\"],",
+                "    AvecSecteur = Table.AddColumn(Types, \"Secteur\", each Record.FieldOrDefault(Secteurs, [Secteur source], [Secteur source]), type text),",
+                "    AvecOrdre = Table.AddColumn(AvecSecteur, \"Ordre niveau\", each if [Niveau] = \"Fort\" then 1 else if [Niveau] = \"Moyen\" then 2 else 3, Int64.Type),",
+                "    Final = Table.RemoveColumns(AvecOrdre, {\"Secteur source\"})",
+                "in",
+                "    Final"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Critères",
+        "lineageTag": "59be2682-6981-4863-9772-82ed7714c546",
+        "columns": [
+          {
+            "name": "Référence",
+            "dataType": "string",
+            "sourceColumn": "Référence",
+            "lineageTag": "a18cc80c-1918-46ea-87a1-3153c5920f0e",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "Canal",
+            "dataType": "string",
+            "sourceColumn": "Canal",
+            "lineageTag": "dbf5d4e8-a83d-4bef-95eb-8268b8551d5e",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "Ordre canal"
+          },
+          {
+            "name": "Ordre canal",
+            "dataType": "int64",
+            "sourceColumn": "Ordre canal",
+            "lineageTag": "ccad4c87-dcff-4ef7-895c-d8e02b33193b",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Critère",
+            "dataType": "string",
+            "sourceColumn": "Critère",
+            "lineageTag": "8bb8f19c-7e6e-4c80-95dc-392325977f1d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "Ordre critère"
+          },
+          {
+            "name": "Ordre critère",
+            "dataType": "int64",
+            "sourceColumn": "Ordre critère",
+            "lineageTag": "773ad2f8-5309-4195-b77d-8ed64829b137",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Rempli",
+            "dataType": "int64",
+            "sourceColumn": "Rempli",
+            "lineageTag": "c8f7b5ec-57b5-4c70-8ae1-e96630ea43a2",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Taux de remplissage",
+            "expression": "AVERAGE('Critères'[Rempli])",
+            "formatString": "0%",
+            "lineageTag": "f48db9cf-42bc-4462-ab19-88d07eb75507"
+          },
+          {
+            "name": "Part avec site web",
+            "expression": "CALCULATE([Taux de remplissage], 'Critères'[Critère] = \"Site web\")",
+            "formatString": "0%",
+            "lineageTag": "910e128d-8df3-4178-9a1a-7b2fecb48c84"
+          },
+          {
+            "name": "Part qui répond aux avis",
+            "expression": "CALCULATE([Taux de remplissage], 'Critères'[Critère] = \"Répond aux avis\")",
+            "formatString": "0%",
+            "lineageTag": "a2a1a783-aaa3-4e51-a384-875e8f6cd526"
+          },
+          {
+            "name": "Part sans offre claire",
+            "expression": "1 - CALCULATE([Taux de remplissage], 'Critères'[Critère] = \"Offre claire\")",
+            "formatString": "0%",
+            "lineageTag": "1b6f96e3-1be6-4359-a63b-d7f647c6c133"
+          },
+          {
+            "name": "Commerces sans le critère",
+            "expression": "CALCULATE(COUNTROWS('Critères'), 'Critères'[Rempli] = 0)",
+            "formatString": "0",
+            "lineageTag": "f52bdf0b-f84e-40fd-a093-4c166185bcc5"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Critères",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/elbechoo/audit-marketing-digital-sfax/main/data/audit_sfax_anonymise.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    SansInfos = Table.RemoveColumns(Entetes, {\"secteur\", \"score\", \"niveau\"}),",
+                "    Pivot = Table.UnpivotOtherColumns(SansInfos, {\"ref\"}, \"Code\", \"Valeur\"),",
+                "    Criteres = [#\"GBP existe\" = {\"Fiche Google\", 1, \"Fiche revendiquée\"}, #\"GBP complet\" = {\"Fiche Google\", 2, \"Fiche complète\"}, #\"10+ photos\" = {\"Fiche Google\", 3, \"10 photos ou plus\"}, #\"Note ≥ 4,2\" = {\"Fiche Google\", 4, \"Note de 4,2 ou plus\"}, #\"50+ avis\" = {\"Fiche Google\", 5, \"50 avis ou plus\"}, #\"Répond aux avis\" = {\"Fiche Google\", 6, \"Répond aux avis\"}, #\"Instagram existe\" = {\"Instagram\", 7, \"Compte Instagram\"}, #\"Bio + CTA\" = {\"Instagram\", 8, \"Bio avec contact\"}, #\"Post < 14 j\" = {\"Instagram\", 9, \"Post de moins de 14 jours\"}, #\"4+ posts / 30 j\" = {\"Instagram\", 10, \"4 posts ou plus par mois\"}, #\"Reels\" = {\"Instagram\", 11, \"Reels\"}, #\"Commentaires\" = {\"Instagram\", 12, \"Posts commentés\"}, #\"Page FB active\" = {\"Facebook\", 13, \"Page Facebook active\"}, #\"Bouton WhatsApp / Msg\" = {\"Facebook\", 14, \"Bouton WhatsApp\"}, #\"Site web\" = {\"Site web\", 15, \"Site web\"}, #\"Site mobile OK\" = {\"Site web\", 16, \"Site adapté au mobile\"}, #\"PageSpeed ≥ 50\" = {\"Site web\", 17, \"PageSpeed mobile 50 ou plus\"}, #\"CTA visible\" = {\"Site web\", 18, \"Bouton d'action visible\"}, #\"Pubs actives\" = {\"Publicité et offre\", 19, \"Publicité active\"}, #\"Offre claire\" = {\"Publicité et offre\", 20, \"Offre claire\"}],",
+                "    Canaux = [#\"Fiche Google\" = 1, #\"Instagram\" = 2, #\"Facebook\" = 3, #\"Site web\" = 4, #\"Publicité et offre\" = 5],",
+                "    Infos = Table.AddColumn(Pivot, \"Infos\", each Record.Field(Criteres, [Code])),",
+                "    Canal = Table.AddColumn(Infos, \"Canal\", each [Infos]{0}, type text),",
+                "    Ordre = Table.AddColumn(Canal, \"Ordre critère\", each [Infos]{1}, Int64.Type),",
+                "    Libelle = Table.AddColumn(Ordre, \"Critère\", each [Infos]{2}, type text),",
+                "    OrdreCanal = Table.AddColumn(Libelle, \"Ordre canal\", each Record.Field(Canaux, [Canal]), Int64.Type),",
+                "    Rempli = Table.AddColumn(OrdreCanal, \"Rempli\", each Number.From([Valeur]), Int64.Type),",
+                "    Final = Table.RenameColumns(Table.SelectColumns(Rempli, {\"ref\", \"Canal\", \"Ordre canal\", \"Critère\", \"Ordre critère\", \"Rempli\"}), {{\"ref\", \"Référence\"}})",
+                "in",
+                "    Final"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "eb58f548-5633-4297-b9ce-11a8ed63450e",
+        "fromTable": "Critères",
+        "fromColumn": "Référence",
+        "toTable": "Commerces",
+        "toColumn": "Référence"
+      }
+    ],
+    "cultures": [
+      {
+        "name": "fr-FR"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Commerces\",\"Critères\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
