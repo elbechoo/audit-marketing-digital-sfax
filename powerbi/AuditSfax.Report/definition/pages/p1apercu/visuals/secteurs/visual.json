@@ -106,6 +106,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "45L"
+                }
+              }
             }
           }
         }
@@ -290,7 +297,7 @@
             "dataLabelVerticalPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "'above'"
+                  "Value": "'under'"
                 }
               }
             }

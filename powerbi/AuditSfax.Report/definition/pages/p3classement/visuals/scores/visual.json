@@ -4,10 +4,10 @@
   "position": {
     "x": 252,
     "y": 110,
-    "z": 2400,
+    "z": 2200,
     "height": 288,
     "width": 992,
-    "tabOrder": 24
+    "tabOrder": 22
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -111,6 +111,20 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "25L"
                 }
               }
             }
@@ -315,7 +329,7 @@
             "dataLabelVerticalPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "'above'"
+                  "Value": "'under'"
                 }
               }
             }
@@ -407,7 +421,7 @@
             "dataLabelVerticalPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "'above'"
+                  "Value": "'under'"
                 }
               }
             }
