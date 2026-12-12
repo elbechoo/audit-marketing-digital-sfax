@@ -2,7 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
     "p1apercu",
-    "p2criteres"
+    "p2criteres",
+    "p3classement",
+    "tooltipsecteur"
   ],
   "activePageName": "p1apercu"
 }
