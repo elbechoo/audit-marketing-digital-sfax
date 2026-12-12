@@ -48,16 +48,24 @@ Les commerces de Sfax sont-ils visibles en ligne, et cette visibilité leur rapp
 
 ![Power BI, vue d'ensemble](docs/powerbi-vue-ensemble.jpg)
 
-Le dossier `powerbi/` contient le même audit en **Power BI**, au format projet (.pbip), lisible fichier par fichier sur GitHub.
+Le dossier `powerbi/` contient l'audit en **Power BI**, au format projet (.pbip), lisible fichier par fichier sur GitHub.
 
-- **Modèle** : deux tables reliées. `Commerces` (référence, secteur, score, niveau) et `Critères` (une ligne par commerce et par critère, obtenue en dépivotant les 20 colonnes dans Power Query, avec le canal et l'ordre d'affichage).
-- **Source** : le fichier CSV de ce dépôt, lu directement depuis GitHub. Il suffit d'actualiser.
-- **Mesures DAX** : commerces audités, score moyen, part de niveau fort, taux de remplissage, part avec site web, part qui répond aux avis, commerces sans le critère.
-- **Pages** : une vue d'ensemble (indicateurs clés, canaux, secteurs, niveaux, lacunes) et un détail des 20 critères par secteur, avec filtre par secteur.
+- **Trois pages et une navigation** : une barre latérale avec des boutons de page (couleur au survol), un filtre par secteur sur chaque page.
+  - **Vue d'ensemble** : quatre indicateurs clés, le remplissage par canal, le score par secteur avec la moyenne de l'audit, la répartition par niveau et les six critères les plus manqués.
+  - **Canaux et critères** : une carte de chaleur des 20 critères par secteur, du bleu (la plupart le font) à l'ocre (presque personne).
+  - **Classement** : le score des 50 commerces avec les seuils des niveaux, le tableau détaillé et la répartition des niveaux par secteur.
+- **Infobulle** : au survol d'un secteur, une fiche affiche son score, son écart à la moyenne, son meilleur score et sa part de sites web.
+- **Couleurs pilotées par des mesures** : une seule règle partout, le bleu pour ce qui va bien et l'ocre pour ce qui pose problème (canal sous 30 %, secteur sous la moyenne, critère rarement rempli).
+- **Modèle** : deux tables reliées, `Commerces` et `Critères` (une ligne par commerce et par critère, obtenue en dépivotant les 20 colonnes dans Power Query). Une vingtaine de mesures DAX, dont les classements départagés (RANKX) et les couleurs conditionnelles.
+- **Source** : le fichier CSV de ce dépôt, lu directement depuis GitHub.
 
 Pour l'ouvrir : télécharger le dépôt, ouvrir `powerbi/AuditSfax.pbip` dans Power BI Desktop, puis **Actualiser** (accès anonyme au fichier public).
 
-![Power BI, détail des critères](docs/powerbi-detail-criteres.jpg)
+![Power BI, canaux et critères](docs/powerbi-detail-criteres.jpg)
+
+![Power BI, classement](docs/powerbi-classement.jpg)
+
+![Infobulle d'un secteur](docs/powerbi-infobulle.jpg)
 
 ## Reproduire l'analyse
 
