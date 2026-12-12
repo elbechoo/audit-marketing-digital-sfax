@@ -18,6 +18,7 @@ Les commerces de Sfax sont-ils visibles en ligne, et cette visibilité leur rapp
 | `analyse/` | Script Python (pandas, matplotlib) qui recalcule les indicateurs et produit les graphiques |
 | `figures/` | Les 5 graphiques de l'analyse |
 | `index.html` | Le tableau de bord interactif, sans dépendance (filtres par secteur, tri, détail des 20 critères) |
+| `powerbi/` | Le rapport Power BI au format projet (.pbip) : modèle de données, mesures DAX, deux pages |
 | `rapport/` | Le rapport : méthode, résultats, lacunes, plan d'action en 30 jours |
 | `carrousel/` | Le carrousel Instagram de 10 visuels qui diffuse les résultats |
 
@@ -43,6 +44,21 @@ Les commerces de Sfax sont-ils visibles en ligne, et cette visibilité leur rapp
 | Sans réponse aux avis Google | 80 % |
 | Sans offre claire | 92 % |
 
+## Rapport Power BI
+
+![Power BI, vue d'ensemble](docs/powerbi-vue-ensemble.jpg)
+
+Le dossier `powerbi/` contient le même audit en **Power BI**, au format projet (.pbip), lisible fichier par fichier sur GitHub.
+
+- **Modèle** : deux tables reliées. `Commerces` (référence, secteur, score, niveau) et `Critères` (une ligne par commerce et par critère, obtenue en dépivotant les 20 colonnes dans Power Query, avec le canal et l'ordre d'affichage).
+- **Source** : le fichier CSV de ce dépôt, lu directement depuis GitHub. Il suffit d'actualiser.
+- **Mesures DAX** : commerces audités, score moyen, part de niveau fort, taux de remplissage, part avec site web, part qui répond aux avis, commerces sans le critère.
+- **Pages** : une vue d'ensemble (indicateurs clés, canaux, secteurs, niveaux, lacunes) et un détail des 20 critères par secteur, avec filtre par secteur.
+
+Pour l'ouvrir : télécharger le dépôt, ouvrir `powerbi/AuditSfax.pbip` dans Power BI Desktop, puis **Actualiser** (accès anonyme au fichier public).
+
+![Power BI, détail des critères](docs/powerbi-detail-criteres.jpg)
+
 ## Reproduire l'analyse
 
 ```bash
@@ -54,7 +70,7 @@ Le script régénère `figures/` et `analyse/indicateurs.md`.
 
 ## Compétences mobilisées
 
-Collecte et structuration de données, définition d'une grille de notation, analyse exploratoire (Python, pandas), visualisation de données, tableau de bord interactif (HTML, JavaScript), rédaction d'un rapport de recommandations, contenu social media.
+Collecte et structuration de données, définition d'une grille de notation, analyse exploratoire (Python, pandas), modélisation et DAX (Power BI, Power Query), visualisation de données, tableau de bord interactif (HTML, JavaScript), rédaction d'un rapport de recommandations, contenu social media.
 
 ---
 
@@ -67,7 +83,7 @@ Collecte et structuration de données, définition d'une grille de notation, ana
 - 88 % have no website, 80 % do not reply to Google reviews, 92 % show no clear offer or price.
 - Beauty salons lead (54/100); clothing stores lag (39/100).
 
-The repository contains the anonymised dataset, a Python analysis script (pandas, matplotlib) that recomputes every figure, five charts, a dependency-free interactive dashboard ([live](https://elbechoo.github.io/audit-marketing-digital-sfax/)), the full report (in French) with a 30-day action plan, and the 10-slide Instagram carousel used to share the results.
+The repository contains the anonymised dataset, a Python analysis script (pandas, matplotlib) that recomputes every figure, five charts, a Power BI project (.pbip) with a two-table model and DAX measures, a dependency-free interactive dashboard ([live](https://elbechoo.github.io/audit-marketing-digital-sfax/)), the full report (in French) with a 30-day action plan, and the 10-slide Instagram carousel used to share the results.
 
 ## Auteur
 
